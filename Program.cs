@@ -1,6 +1,15 @@
+using Microsoft.EntityFrameworkCore;
 using minimal_api.Dominio.DTOs;
+using minimal_api.Infraestutura.DB;
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
+builder.Services.AddDbContext<DbContexto>(options =>
+{
+    options.UseMySql(
+        builder.Configuration.GetConnectionString("mysql"),
+        ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("mysql"))
+    );
+});
 
 app.MapGet("/", () => "Hello World!");
 

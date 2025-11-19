@@ -1,8 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using minimal_api.Dominio.DTOs;
 using minimal_api.Infraestutura.DB;
+using minimal_api.Dominio.Interfaces;
+using minimal_api.Dominio.Servicos;
+
 var builder = WebApplication.CreateBuilder(args);
+
 var app = builder.Build();
+
+builder.Services.AddScoped<IAdministradorServico, AdministradorServico>();
+
 builder.Services.AddDbContext<DbContexto>(options =>
 {
     options.UseMySql(
@@ -13,9 +20,9 @@ builder.Services.AddDbContext<DbContexto>(options =>
 
 app.MapGet("/", () => "Hello World!");
 
-app.MapPost("/login", (LoginDTO loginDTO) =>
+app.MapPost("/login", ([FromBody] LoginDTO loginDTO, IAdministradorServico administradorServico) =>
 {
-    if (loginDTO.Email == "adm@gmail.com" && loginDTO.Senha == "123456")
+    if (administradorServico.Login(loginDTO) != null)
     {
         return Results.Ok("Login feito com sucesso!");
     }

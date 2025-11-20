@@ -32,7 +32,7 @@ public class VeiculoServico : IVeiculoServico
     {
         return _dbContexto.Veiculos.Where(v => v.Id == id).FirstOrDefault();
     }
-    public List<Veiculo> Todos(int pagina = 1, string? nome = null, string? marca = null)
+    public List<Veiculo> Todos(int? pagina = 1, string? nome = null, string? marca = null)
     {
         var query = _dbContexto.Veiculos.AsQueryable();
 
@@ -47,6 +47,14 @@ public class VeiculoServico : IVeiculoServico
         }
 
         int tamanhoPagina = 10;
-        return query.Skip((pagina - 1) * tamanhoPagina).Take(tamanhoPagina).ToList();
+
+        if(pagina != null)
+        {
+        return query.Skip(((int)pagina - 1) * tamanhoPagina).Take(tamanhoPagina).ToList();
+        }
+        else
+        {
+            return query.ToList();
+        }
     }
 }

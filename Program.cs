@@ -3,12 +3,13 @@ using minimal_api.Dominio.DTOs;
 using minimal_api.Infraestutura.DB;
 using minimal_api.Dominio.Interfaces;
 using minimal_api.Dominio.Servicos;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
-
-var app = builder.Build();
-
 builder.Services.AddScoped<IAdministradorServico, AdministradorServico>();
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<DbContexto>(options =>
 {
@@ -17,6 +18,8 @@ builder.Services.AddDbContext<DbContexto>(options =>
         ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("mysql"))
     );
 });
+
+var app = builder.Build();
 
 app.MapGet("/", () => "Hello World!");
 
@@ -31,5 +34,8 @@ app.MapPost("/login", ([FromBody] LoginDTO loginDTO, IAdministradorServico admin
         return Results.Unauthorized();
     }
 });
+
+app.UseSwagger();
+app.UseSwaggerUI();
 
 app.Run();

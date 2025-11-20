@@ -1,15 +1,15 @@
-using MinimalApi.Dominio.Interfaces;
-using MinimalApi.Dominio.DTOs;
-using MinimalApi.Dominio.Entidades;
-using MinimalApi.Infraestrutura.Contexto;
-using System.Data.Common;
+using minimal_api.Dominio.DTOs;
+using minimal_api.Dominio.Entidades;
+using minimal_api.Infraestutura.DB;
+using minimal_api.Dominio.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
-namespace MinimalApi.Dominio.Servicos;
+namespace minimal_api.Dominio.Servicos;
 
 public class AdministradorServico : IAdministradorServico
 {
-    private readonly DBContexto _dbContexto;
-    public AdministradorServico(DBContexto dbContexto)
+    private readonly DbContexto _dbContexto;
+    public AdministradorServico(DbContexto dbContexto)
     {
         _dbContexto = dbContexto;
     }
